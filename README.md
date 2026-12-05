@@ -1,4 +1,4 @@
-# vla-finetune
+# openvla-finetune
 
 Fine-tuning vision-language-action policies (SmolVLA via LeRobot, OpenVLA later) on LIBERO,
 on a personal budget: debug locally on an 8 GB RTX 2080 Super, train on rented cloud GPUs.

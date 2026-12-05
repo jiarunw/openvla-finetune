@@ -57,7 +57,7 @@ COPY docker/start.sh /start.sh
 RUN chmod +x /start.sh /opt/vla/scripts/*.sh
 ENV PATH=/opt/vla/scripts:$PATH
 
-LABEL org.opencontainers.image.source="https://github.com/jiarunw/vla-finetune" \
+LABEL org.opencontainers.image.source="https://github.com/jiarunw/openvla-finetune" \
       org.opencontainers.image.description="SmolVLA / LeRobot fine-tuning + LIBERO eval environment"
 
 WORKDIR /workspace
