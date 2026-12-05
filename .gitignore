@@ -1,0 +1,7 @@
+runs/
+outputs/
+*.log
+*.gpu.csv
+__pycache__/
+.env
+*.token
