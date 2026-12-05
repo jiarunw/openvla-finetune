@@ -63,7 +63,7 @@ if [ -f "$LAST_CKPT/train_config.json" ]; then
     MODE=resume
     # On resume LeRobot reloads the saved config; only these CLI flags override it.
     ARGS=(--resume=true --config_path="$LAST_CKPT/train_config.json" --steps="$STEPS"
-          --accelerator.mixed_precision="$PRECISION" --num_workers="$NUM_WORKERS")
+          --num_workers="$NUM_WORKERS")
 elif [ -e "$OUT" ]; then
     echo "ERROR: $OUT exists but has no checkpoint to resume from. Delete it or pick another name."; exit 1
 else
@@ -81,7 +81,6 @@ else
       --dataset.revision="$DATASET_REV"
       --dataset.video_backend=torchcodec
       --rename_map='{"observation.images.image": "observation.images.camera1", "observation.images.image2": "observation.images.camera2"}'
-      --accelerator.mixed_precision="$PRECISION"
       --batch_size="$BS"
       --steps="$STEPS"
       --save_freq="$SAVE"
@@ -94,6 +93,8 @@ else
         ARGS+=(--policy.push_to_hub=true --policy.repo_id="$HF_REPO" --policy.private=true)
     fi
 fi
+# "no" is LeRobot's default; passing it literally is parsed as YAML boolean False and rejected.
+[ "$PRECISION" != no ] && ARGS+=(--accelerator.mixed_precision="$PRECISION")
 ARGS+=("$@")
 
 {
