@@ -1,0 +1,11 @@
+openvla-finetune
+Copyright 2026 jiarunw
+
+This repository contains only original training, evaluation and environment scripts,
+licensed under the Apache License 2.0 (see LICENSE).
+
+It builds on, and its Docker image redistributes, third-party software that remains the
+work of its respective authors and is licensed under its own terms, including LeRobot and
+SmolVLA (Hugging Face), PyTorch, LIBERO, robosuite, MuJoCo and NVIDIA CUDA libraries.
+See THIRD_PARTY_NOTICES.md for the list, and /opt/licenses inside the image for the full
+license texts.

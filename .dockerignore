@@ -1,4 +1,8 @@
 *
 !docker/constraints.txt
 !docker/start.sh
+!docker/collect_licenses.py
 !scripts/
+!LICENSE
+!NOTICE
+!THIRD_PARTY_NOTICES.md

@@ -52,13 +52,27 @@ ENV HF_HOME=/workspace/.cache/huggingface \
     MUJOCO_GL=egl \
     NVIDIA_DRIVER_CAPABILITIES=compute,utility,graphics
 
+# License texts of every bundled Python package -> /opt/licenses/python (+ SUMMARY.tsv).
+# Ubuntu packages keep their own copyright files under /usr/share/doc/*/copyright.
+COPY docker/collect_licenses.py /opt/licenses/collect_licenses.py
+RUN python /opt/licenses/collect_licenses.py /opt/licenses/python \
+    && mkdir -p /opt/licenses/python/lerobot-0.7.1 \
+    && curl -fsSL "https://raw.githubusercontent.com/huggingface/lerobot/${LEROBOT_REF}/LICENSE" \
+         -o /opt/licenses/python/lerobot-0.7.1/LICENSE
+COPY LICENSE NOTICE THIRD_PARTY_NOTICES.md /opt/licenses/
+
 COPY scripts/ /opt/vla/scripts/
 COPY docker/start.sh /start.sh
 RUN chmod +x /start.sh /opt/vla/scripts/*.sh
 ENV PATH=/opt/vla/scripts:$PATH
 
+# "licenses" covers only this project's own scripts and configuration. The image also bundles
+# third-party software (LeRobot, PyTorch, NVIDIA CUDA libraries, LIBERO, MuJoCo, Ubuntu packages,
+# ...) under their own licenses; see /opt/licenses.
 LABEL org.opencontainers.image.source="https://github.com/jiarunw/openvla-finetune" \
-      org.opencontainers.image.description="SmolVLA / LeRobot fine-tuning + LIBERO eval environment"
+      org.opencontainers.image.licenses="Apache-2.0" \
+      org.opencontainers.image.version="0.1.0" \
+      org.opencontainers.image.description="SmolVLA/LeRobot fine-tuning + LIBERO eval environment. Bundles third-party software under its own licenses; see /opt/licenses."
 
 WORKDIR /workspace
 CMD ["/start.sh"]
